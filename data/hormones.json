@@ -1,0 +1,34 @@
+[
+  {
+    "hormone_name": "Testosterone",
+    "type": "anabolic",
+    "biological_function": "Binds to androgen receptors on muscle cells to directly activate Muscle Protein Synthesis (MPS), forcing cell hypertrophy and structural dense repair.",
+    "exercise_trigger": "Execute high mechanical tension and train close to absolute muscular failure. Force this with slow 3-second negative variations on your 10kg Dumbbell compound lifts.",
+    "diet_trigger": "Requires saturated fats and cholesterol as base building blocks. Maximized by your Sunday Egg Refeed (cholesterol) and daily consumption of pure Ghee and Paneer fats.",
+    "target_metric": "Progressive overload tracking & recovery rate"
+  },
+  {
+    "hormone_name": "Insulin",
+    "type": "anabolic",
+    "biological_function": "Acts as a cellular key. Opens up muscle cells to instantly force-feed amino acids and glucose directly into the tissue, accelerating rapid glycogen synthesis.",
+    "exercise_trigger": "High volume, high density depletion sets. Your mandatory daily high-rep Arm and Abs burnout protocols deplete local glycogen stores, making muscles highly insulin sensitive.",
+    "diet_trigger": "Spike intentionally post-workout using high-glycemic fast carbs. Consume your White Rice or Boiled Potatoes alongside Soy Chunks within 45 minutes of training.",
+    "target_metric": "Post-workout nutrient timing window"
+  },
+  {
+    "hormone_name": "Growth Hormone (GH) & IGF-1",
+    "type": "anabolic",
+    "biological_function": "Triggers cellular repair, metabolizes fat cells for energy, and stimulates Insulin-like Growth Factor 1 (IGF-1) in the liver for deep skeletal muscle mass growth.",
+    "exercise_trigger": "Lactic acid accumulation. Induced by deep-burning, high-intensity supersets. The continuous tension from your Squeeze Floor DB Presses and daily Forearm Water Can isometric holds triggers this.",
+    "diet_trigger": "Suppressed entirely by sugar spikes before sleep. Keep your bedtime meal clean (Milk/Khichdi) and secure 8 hours of deep, uninterrupted circadian sleep.",
+    "target_metric": "Sleep duration & nighttime feeding discipline"
+  },
+  {
+    "hormone_name": "Cortisol",
+    "type": "catabolic",
+    "biological_function": "A systemic stress hormone that induces muscle proteolysis (breaking down hard-earned skeletal muscle tissue into amino acids for emergency energy).",
+    "exercise_trigger": "Sustained physical stress lasting too long. Keep your highly focused weight routines strict, explosive, and strictly under 60 to 75 minutes total.",
+    "diet_trigger": "Prevent by avoiding training in a completely fasted state. Your pre-workout carb meal (Boiled Potatoes and Roasted Chana) acts as a glycogen shield against muscle wasting.",
+    "target_metric": "Workout duration & pre-workout compliance"
+  }
+]

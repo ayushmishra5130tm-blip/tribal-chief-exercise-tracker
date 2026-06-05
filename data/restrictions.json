@@ -1,0 +1,21 @@
+{
+  "title": "Strict Blacklist - Do Not Eat",
+  "items": [
+    {
+      "name": "Maida & Refined Flour",
+      "reason": "Causes sluggish digestion, insulin resistance, zero protein payload."
+    },
+    {
+      "name": "Deep-Fried Snacks (Samosas, Pakoras, Chips)",
+      "reason": "Oxidized seed oils trigger cell inflammation, slowing down protein absorption."
+    },
+    {
+      "name": "Refined Sugars & Sodas",
+      "reason": "Forces visceral fat storage instead of skeletal muscle glycogen loading."
+    },
+    {
+      "name": "Processed Single-Slice Cheese",
+      "reason": "Low-quality emulsified oils. Replace completely with clean Paneer or pure Ghee."
+    }
+  ]
+}

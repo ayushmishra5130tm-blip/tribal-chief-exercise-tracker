@@ -1,0 +1,84 @@
+[
+  {
+    "id": "m1",
+    "dayType": "pure_veg",
+    "mealNumber": 1,
+    "mealName": "Morning Muscle Shake (Breakfast)",
+    "ingredients": ["60g Oats", "2 Whole Bananas", "2 tbsp Peanut Butter", "350ml Full Cream Milk", "30g Sattu powder or Soy Protein Isolate"],
+    "purposeMacro": "High-calorie liquid bulk energy"
+  },
+  {
+    "id": "m2",
+    "dayType": "pure_veg",
+    "mealNumber": 2,
+    "mealName": "The Arnold-Veg Lunch",
+    "ingredients": ["150g Paneer (Pan-fried)", "2 Cups of Rice or 3 Whole Wheat Rotis", "1 Big Bowl of Thick Dal/Lentils", "Mixed Green Salad"],
+    "purposeMacro": "Slow-digesting Casein & Complex Carbs"
+  },
+  {
+    "id": "m3",
+    "dayType": "pure_veg",
+    "mealNumber": 3,
+    "mealName": "Pre-Workout Energy",
+    "timingWindow": "1 Hour Before Training",
+    "ingredients": ["3 Boiled Potatoes with salt", "100g Roasted Chana (Chickpeas)"],
+    "purposeMacro": "Glycogen replenishment & muscle endurance"
+  },
+  {
+    "id": "m4",
+    "dayType": "pure_veg",
+    "mealNumber": 4,
+    "mealName": "Post-Workout Recovery",
+    "timingWindow": "Within 45 Mins of Training",
+    "ingredients": ["70g raw weight Soy Chunks (cooked/stir-fry)", "1.5 Cups of Rice or 2 Rotis"],
+    "purposeMacro": "Rapid Amino Acid delivery for muscle repair"
+  },
+  {
+    "id": "m5",
+    "dayType": "pure_veg",
+    "mealNumber": 5,
+    "mealName": "Night-Time Growth Dinner",
+    "ingredients": ["Thick Moong Dal Khichdi", "1 tbsp Ghee", "1 Cup of Thick Curd (Dahi) or 1 Glass Full Cream Milk"],
+    "purposeMacro": "Overnight muscle tissue recovery and metabolic support"
+  },
+  {
+    "id": "m6",
+    "dayType": "egg_rotation",
+    "mealNumber": 1,
+    "mealName": "Morning Muscle Shake",
+    "ingredients": ["60g Oats", "2 Whole Bananas", "2 tbsp Peanut Butter", "350ml Full Cream Milk", "30g Sattu powder"],
+    "purposeMacro": "Standard base caloric intake"
+  },
+  {
+    "id": "m7",
+    "dayType": "egg_rotation",
+    "mealNumber": 2,
+    "mealName": "Egg Stimulus Lunch",
+    "ingredients": ["3 Whole Boiled Eggs", "2 Cups of Rice or 3 Whole Wheat Rotis", "1 Big Bowl of Thick Dal/Lentils", "Mixed Green Salad"],
+    "purposeMacro": "High Bioavailability Leucine & Healthy Fats"
+  },
+  {
+    "id": "m8",
+    "dayType": "egg_rotation",
+    "mealNumber": 3,
+    "mealName": "Pre-Workout Energy",
+    "ingredients": ["3 Boiled Potatoes", "100g Roasted Chana"],
+    "purposeMacro": "Complex Carbohydrate Fuel"
+  },
+  {
+    "id": "m9",
+    "dayType": "egg_rotation",
+    "mealNumber": 4,
+    "mealName": "Egg Stimulus Dinner/Post-Workout",
+    "ingredients": ["3 Whole Eggs (Scrambled/Omelet)", "1.5 Cups of Rice or 2 Rotis"],
+    "purposeMacro": "Complete amino profile integration"
+  },
+  {
+    "id": "m10",
+    "dayType": "egg_rotation",
+    "mealNumber": 5,
+    "mealName": "Night-Time Sleep Recovery",
+    "ingredients": ["1 Glass of Warm Full Cream Milk", "1 tbsp Ghee with dynamic carb source"],
+    "purposeMacro": "Hormonal optimization while sleeping"
+  }
+]

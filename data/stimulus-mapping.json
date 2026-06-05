@@ -1,0 +1,107 @@
+{
+  "towel-db-neck-extension": {
+    "primary_muscle": "Neck",
+    "stimulus_ratios": { "Neck": 1.0, "Traps": 0.3 },
+    "recovery_coefficient": 0.6
+  },
+  "lying-db-neck-flexion": {
+    "primary_muscle": "Neck",
+    "stimulus_ratios": { "Neck": 1.0 },
+    "recovery_coefficient": 0.5
+  },
+  "mewing-jawline-isometrics": {
+    "primary_muscle": "Jaw",
+    "stimulus_ratios": { "Jaw": 1.0 },
+    "recovery_coefficient": 0.2
+  },
+  "deficit-feet-elevated-push-ups": {
+    "primary_muscle": "Chest",
+    "stimulus_ratios": { "Chest": 1.0, "Shoulders": 0.5, "Triceps": 0.4 },
+    "recovery_coefficient": 0.9
+  },
+  "squeeze-floor-db-press": {
+    "primary_muscle": "Chest",
+    "stimulus_ratios": { "Chest": 1.0, "Triceps": 0.3 },
+    "recovery_coefficient": 0.8
+  },
+  "db-pullover": {
+    "primary_muscle": "Chest",
+    "stimulus_ratios": { "Chest": 0.7, "Lats": 0.5, "Serratus": 0.4 },
+    "recovery_coefficient": 0.7
+  },
+  "seated-db-arnold-press": {
+    "primary_muscle": "Shoulders",
+    "stimulus_ratios": { "Shoulders": 1.0, "Triceps": 0.4, "Traps": 0.2 },
+    "recovery_coefficient": 0.85
+  },
+  "lean-away-db-lateral-raise": {
+    "primary_muscle": "Shoulders",
+    "stimulus_ratios": { "Shoulders": 1.0 },
+    "recovery_coefficient": 0.5
+  },
+  "3-sec-negative-db-rows": {
+    "primary_muscle": "Back",
+    "stimulus_ratios": { "Lats": 1.0, "Biceps": 0.4, "Forearms": 0.3 },
+    "recovery_coefficient": 0.9
+  },
+  "prone-db-row": {
+    "primary_muscle": "Back",
+    "stimulus_ratios": { "Back": 1.0, "Biceps": 0.3, "Rear Delts": 0.3 },
+    "recovery_coefficient": 0.8
+  },
+  "prone-db-y-raises": {
+    "primary_muscle": "Back",
+    "stimulus_ratios": { "Traps": 1.0, "Rear Delts": 0.5, "Shoulders": 0.2 },
+    "recovery_coefficient": 0.5
+  },
+  "bent-over-rear-delt-flyes": {
+    "primary_muscle": "Shoulders",
+    "stimulus_ratios": { "Rear Delts": 1.0, "Traps": 0.3 },
+    "recovery_coefficient": 0.5
+  },
+  "goblet-1-5-rep-squats": {
+    "primary_muscle": "Quads",
+    "stimulus_ratios": { "Quads": 1.0, "Glutes": 0.6, "Core": 0.3 },
+    "recovery_coefficient": 1.0
+  },
+  "single-leg-db-romanian-deadlift": {
+    "primary_muscle": "Hamstrings",
+    "stimulus_ratios": { "Hamstrings": 1.0, "Glutes": 0.5, "Core": 0.4 },
+    "recovery_coefficient": 0.9
+  },
+  "deficit-bulgarian-split-squats": {
+    "primary_muscle": "Glutes",
+    "stimulus_ratios": { "Glutes": 1.0, "Quads": 0.7, "Core": 0.3 },
+    "recovery_coefficient": 1.0
+  },
+  "sumo-db-squat": {
+    "primary_muscle": "Quads",
+    "stimulus_ratios": { "Quads": 0.7, "Adductors": 1.0, "Glutes": 0.5 },
+    "recovery_coefficient": 0.8
+  },
+  "single-leg-deficit-calf-raise": {
+    "primary_muscle": "Calves",
+    "stimulus_ratios": { "Calves": 1.0 },
+    "recovery_coefficient": 0.4
+  },
+  "db-hammer-curls-to-isolation-curls": {
+    "primary_muscle": "Biceps",
+    "stimulus_ratios": { "Biceps": 1.0, "Forearms": 0.5 },
+    "recovery_coefficient": 0.6
+  },
+  "overhead-db-extension-diamond-pushups": {
+    "primary_muscle": "Triceps",
+    "stimulus_ratios": { "Triceps": 1.0, "Chest": 0.3 },
+    "recovery_coefficient": 0.7
+  },
+  "water-can-wrist-curls": {
+    "primary_muscle": "Forearms",
+    "stimulus_ratios": { "Forearms": 1.0 },
+    "recovery_coefficient": 0.4
+  },
+  "lying-leg-raises-rkc-plank": {
+    "primary_muscle": "Core",
+    "stimulus_ratios": { "Core": 1.0, "Hip Flexors": 0.4 },
+    "recovery_coefficient": 0.5
+  }
+}
