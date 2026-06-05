@@ -185,21 +185,18 @@ export default function HomeDashboard() {
         duration: 0
       };
       
-      const { data, error } = await supabase.from('exercises').insert([newEx]).select();
-      if (!error && data) {
-        setExercises([data[0], ...exercises]);
-        awardSkillPoints(10, `Voice Logged ${exerciseName}`);
-        startRest(90);
+      // Save to local state (no Supabase needed)
+      const savedEx = { ...newEx, id: Date.now() };
+      setExercises(prev => [savedEx as any, ...prev]);
+      awardSkillPoints(10, `Voice Logged ${exerciseName}`);
+      startRest(90);
 
-        if ('speechSynthesis' in window) {
-          const textToSpeak = `Logged 1 set of ${exerciseName} at ${parsedWeight} kilograms for ${parsedReps} reps, Chief.`;
-          const utterance = new SpeechSynthesisUtterance(textToSpeak);
-          window.speechSynthesis.speak(utterance);
-        }
-        showToast(`Logged ${exerciseName}: ${parsedWeight}kg x ${parsedReps} reps.`);
-      } else {
-        showToast("Voice logging failed to save.");
+      if ('speechSynthesis' in window) {
+        const textToSpeak = `Logged 1 set of ${exerciseName} at ${parsedWeight} kilograms for ${parsedReps} reps, Chief.`;
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        window.speechSynthesis.speak(utterance);
       }
+      showToast(`Logged ${exerciseName}: ${parsedWeight}kg x ${parsedReps} reps.`);
     } else {
       showToast(`Command not parsed: "${command}". Use: 'log [exercise] [weight] kilos [reps] reps'`);
     }
