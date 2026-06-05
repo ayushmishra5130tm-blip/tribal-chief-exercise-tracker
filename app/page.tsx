@@ -472,13 +472,8 @@ export default function HomeDashboard() {
     return [...dailyRoutine, ...dynamicRoutine];
   };
 
-  const fetchData = async () => {
+  const fetchData = () => {
     setIsLoading(true);
-    
-    const { data: exData } = await supabase
-      .from('exercises')
-      .select('*')
-      .order('created_at', { ascending: false });
 
     // Build Exercise Library from JSON
     const mappedLibrary = exercisesData.map((ex: any) => ({
@@ -500,14 +495,7 @@ export default function HomeDashboard() {
       exercises: todaysRoutineExercises.map(e => `${e.exerciseName} - ${e.defaultSets}x${e.defaultReps}`)
     };
 
-    const { data: goalData } = await supabase
-      .from('goals')
-      .select('*')
-      .order('created_at', { ascending: false });
-
-    setExercises(exData || []);
     setLibrary(mappedLibrary);
-    setGoals(goalData || []);
     setRoutines([dailyRoutineTemplate]);
     setIsLoading(false);
   };
@@ -517,50 +505,36 @@ export default function HomeDashboard() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleGoalSubmit = async (e: any) => {
+  const handleGoalSubmit = (e: any) => {
     e.preventDefault();
     if (!goalFormData.name || !goalFormData.target_date) return;
-    
-    if (goalFormData.id) {
-      // Update
-      const { data, error } = await supabase
-        .from('goals')
-        .update({ name: goalFormData.name, target_date: goalFormData.target_date })
-        .eq('id', goalFormData.id)
-        .select();
-      if (!error && data) {
-        setGoals(goals.map(g => g.id === goalFormData.id ? data[0] : g));
-        setIsGoalModalOpen(false);
-        showToast('Goal updated successfully!');
-      } else {
-        showToast('Failed to update goal.');
-      }
-    } else {
-      // Insert
-      const { data, error } = await supabase
-        .from('goals')
-        .insert([{ name: goalFormData.name, target_date: goalFormData.target_date }])
-        .select();
 
-      if (!error && data) {
-        setGoals([data[0], ...goals]);
-        setIsGoalModalOpen(false);
-        showToast('Goal activated successfully!');
-      } else {
-        showToast('Failed to save goal.');
-      }
+    if (goalFormData.id) {
+      // Update existing
+      setGoals(goals.map(g => g.id === goalFormData.id
+        ? { ...g, name: goalFormData.name, target_date: goalFormData.target_date }
+        : g
+      ));
+      setIsGoalModalOpen(false);
+      showToast('Goal updated successfully!');
+    } else {
+      // Insert new
+      const newGoal = {
+        id: Date.now(),
+        name: goalFormData.name,
+        target_date: goalFormData.target_date,
+        created_at: new Date().toISOString()
+      };
+      setGoals([newGoal, ...goals]);
+      setIsGoalModalOpen(false);
+      showToast('Goal activated successfully!');
     }
   };
 
-  const handleGoalDelete = async (id: any) => {
+  const handleGoalDelete = (id: any) => {
     if (!confirm('Are you sure you want to abandon this directive?')) return;
-    const { error } = await supabase.from('goals').delete().eq('id', id);
-    if (!error) {
-      setGoals(goals.filter(g => g.id !== id));
-      showToast('Directive removed.');
-    } else {
-      showToast('Failed to remove directive.');
-    }
+    setGoals(goals.filter(g => g.id !== id));
+    showToast('Directive removed.');
   };
 
   const showToast = (message: any) => {
@@ -598,7 +572,7 @@ export default function HomeDashboard() {
     setIsModalOpen(true);
   };
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = (e: any) => {
     e.preventDefault();
     if (!formData.name) return;
 
@@ -607,72 +581,52 @@ export default function HomeDashboard() {
       sets: parseInt(formData.sets) || 0,
       reps: parseInt(formData.reps) || 0,
       weight: parseFloat(formData.weight) || 0,
-      duration: parseInt(formData.duration) || 0
+      duration: parseInt(formData.duration) || 0,
+      created_at: new Date().toISOString()
     };
 
     if (editingExercise) {
       // Update existing
-      const { data, error } = await supabase
-        .from('exercises')
-        .update(exerciseData)
-        .eq('id', editingExercise.id)
-        .select();
-
-      if (!error && data) {
-        setExercises(exercises.map(ex => ex.id === editingExercise.id ? data[0] : ex));
-        setIsModalOpen(false);
-        showToast('Exercise updated!');
-        startRest(90); // Auto-start a 90s rest after logging a set
-      }
+      setExercises(exercises.map(ex => ex.id === editingExercise.id
+        ? { ...ex, ...exerciseData }
+        : ex
+      ));
+      setIsModalOpen(false);
+      showToast('Exercise updated!');
+      startRest(90);
     } else {
       // Insert new
-      const { data, error } = await supabase
-        .from('exercises')
-        .insert([exerciseData])
-        .select();
-
-      if (!error && data) {
-        setExercises([data[0], ...exercises]);
-        setIsModalOpen(false);
-        const earnedSp = 10 * (exerciseData.sets || 1);
-        awardSkillPoints(earnedSp, `Logged ${exerciseData.name}`);
-        startRest(90); // Auto-start rest timer
-      }
+      const newExercise = { ...exerciseData, id: Date.now() };
+      setExercises([newExercise, ...exercises]);
+      setIsModalOpen(false);
+      const earnedSp = 10 * (exerciseData.sets || 1);
+      awardSkillPoints(earnedSp, `Logged ${exerciseData.name}`);
+      startRest(90);
     }
   };
 
-  const handleDelete = async (id: any) => {
-    const { error } = await supabase
-      .from('exercises')
-      .delete()
-      .eq('id', id);
-
-    if (!error) {
-      setExercises(exercises.filter(ex => ex.id !== id));
-      showToast('Exercise removed.');
-    }
+  const handleDelete = (id: any) => {
+    setExercises(exercises.filter(ex => ex.id !== id));
+    showToast('Exercise removed.');
   };
   
-  const startRoutine = async (routine: any) => {
-    const newExercises = routine.exercises.map((exName: any) => ({
-       name: exName,
-       sets: 0,
-       reps: 0,
-       weight: 0,
-       duration: 0
+  const startRoutine = (routine: any) => {
+    const newExercises = routine.exercises.map((exName: any, idx: number) => ({
+      id: Date.now() + idx,
+      name: exName,
+      sets: 0,
+      reps: 0,
+      weight: 0,
+      duration: 0,
+      created_at: new Date().toISOString()
     }));
-    
-    const { data, error } = await supabase.from('exercises').insert(newExercises).select();
-    if (!error && data) {
-       // Insert prepends to top, but order by created_at. Data comes back in insert order.
-       // We'll reverse it so the first exercise is at the bottom of the feed (oldest created).
-       setExercises([...data.reverse(), ...exercises]);
-       setActiveGamifiedRoutine(routine);
-       setIsGamifiedOverlayOpen(true);
-       setGamifiedActiveTimer(0);
-       setGamifiedPhase('active');
-       awardSkillPoints(50, `Routine Started: ${routine.name}`);
-    }
+
+    setExercises([...newExercises.reverse(), ...exercises]);
+    setActiveGamifiedRoutine(routine);
+    setIsGamifiedOverlayOpen(true);
+    setGamifiedActiveTimer(0);
+    setGamifiedPhase('active');
+    awardSkillPoints(50, `Routine Started: ${routine.name}`);
   };
 
   const toggleLibraryExpand = (id: any) => {
