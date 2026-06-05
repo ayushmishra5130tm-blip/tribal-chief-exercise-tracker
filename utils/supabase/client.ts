@@ -1,7 +1,20 @@
-import { createClient } from '@supabase/supabase-js'
+import { createClient, SupabaseClient } from '@supabase/supabase-js'
 
-// These will be provided by the user later via environment variables
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'REPLACE_WITH_SUPABASE_URL'
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'REPLACE_WITH_SUPABASE_ANON_KEY'
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+// Only initialise the client when both env vars are valid URLs / keys.
+// This prevents a build-time crash when deploying to Vercel without credentials.
+function createSupabaseClient(): SupabaseClient | null {
+  if (
+    supabaseUrl &&
+    supabaseUrl.startsWith('http') &&
+    supabaseAnonKey &&
+    supabaseAnonKey.length > 10
+  ) {
+    return createClient(supabaseUrl, supabaseAnonKey)
+  }
+  return null
+}
+
+export const supabase = createSupabaseClient()

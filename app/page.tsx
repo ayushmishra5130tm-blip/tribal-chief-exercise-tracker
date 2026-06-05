@@ -8,7 +8,7 @@ import {
   Swords, Award, Camera, ShieldAlert, Mic, MicOff
 } from 'lucide-react';
 import { useChat } from '@ai-sdk/react';
-import { supabase } from '@/utils/supabase/client';
+
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import type { Exercise, Meal, RestrictionsList, HormoneOptimization } from '@/types';
 import exercisesData from '@/data/exercises.json';
